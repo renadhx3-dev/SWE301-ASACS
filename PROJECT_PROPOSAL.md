@@ -110,21 +110,27 @@ The academic department reviews examination schedules and receives rule-based re
 
 ##### FR1 – Course and Section Selection 
   The system shall allow students to select and update their courses and sections.
+  
   Priority: Must
 ##### FR2 – Assessment Information Entry 
   The system shall allow instructors to provide assessment information for their courses.
+  
   Priority: Must
 ##### FR3 – Assessment Identification 
   The system shall identify assessment dates from the provided course information.
+  
   Priority: Should
 ##### FR4 – Assessment Date Management 
   The system shall allow instructors to review, confirm, and update assessment dates.
+  
   Priority: Must
 ##### FR5 – Scheduling Conflict Detection 
   The system shall detect scheduling conflicts between assessments.
+  
   Priority: Must
 ##### FR6 – Scheduling Recommendations 
   The system shall recommend suitable assessment dates based on scheduling constraints and academic workload factors.
+  
   Priority: Must
 ##### FR7 – Examination Schedule Approval 
   The system shall allow academic departments to review and approve proposed examination dates.
@@ -133,10 +139,12 @@ The academic department reviews examination schedules and receives rule-based re
 The system shall provide each student with a personalized
 ICS calendar subscription feed for their selected courses
 and sections.
+
 Priority: Must
 ##### FR9 – Calendar Feed Updates
 The system shall update the ICS calendar feed when
 published assessment dates change.
+
 Priority: Must
 
 #### Non-Functional Requirements
