@@ -168,22 +168,24 @@ Priority: Must
 
 ### Team Roles and Responsibilities
 
-| Team Member | Role and Responsibilities |
-|---|---|
-| Renad | **Team Coordination, System Design, and Quality Assurance:** Coordinates communication and collaboration among team members, contributes to system architecture and design, and oversees quality checks to ensure ASACS meets its requirements. |
-| Latefa | **Implementation, Testing, and Workflows:** Implements system features, performs testing to verify system functionality, and documents the three end-to-end workflows of ASACS. |
-| Nourah | **Requirements Engineering, Progress Tracking, and Milestones:** Defines and documents system requirements, monitors project progress, and tracks milestones and deadlines. |
+| Team Member | Coordinator Role | Responsibilities |
+|---|---|---|
+| Renad | Process and Project Coordinator | Coordinates team activities, monitors project progress, contributes to system design, and oversees quality checks. |
+| Latefa | Implementation and Quality Coordinator | Implements system features, performs testing, and documents the three end-to-end workflows. |
+| Nourah | Requirements and Design Coordinator | Defines and documents system requirements, contributes to system design, and tracks milestones and deadlines. |
 
 All team members will collaborate on major project activities, review each other's work, and contribute throughout the development process.
 
 ### Project Milestones
 
-| Milestone | Planned Activities | Expected Deliverable |
-|---|---|---|
-| 1. Project Proposal | Define the problem, users, project scope, initial requirements, and development approach. | Completed project proposal. |
-| 2. Requirements and Models | Refine functional and non-functional requirements and document system workflows and models. | Requirements specification and system models. |
-| 3. Design and Initial Prototype | Design the system architecture and develop an initial prototype focusing on course selection and personalized ICS calendar subscription. | System design and initial working prototype. |
-| 4. Final Prototype, Testing, and Presentation | Integrate the core features, test calendar synchronization and scheduling functionality, document results, and prepare the final presentation. | Final prototype, testing results, and presentation. |
+### Project Milestones
+
+| Milestone | Planned Activities | Expected Deliverable | Coordinator |
+|---|---|---|---|
+| 1. Project Proposal | Define the problem, users, project scope, initial requirements, and development approach. | Completed project proposal. | Renad |
+| 2. Requirements and Models | Refine functional and non-functional requirements and document system workflows and models. | Requirements specification and system models. | Nourah |
+| 3. Design and Initial Prototype | Design the system architecture and develop an initial prototype focusing on course selection and personalized ICS calendar subscription. | System design and initial working prototype. | Latefa |
+| 4. Final Prototype, Testing, and Presentation | Integrate the core features, test calendar synchronization and scheduling functionality, document results, and prepare the final presentation. | Final prototype, testing results, and presentation. | Renad |
 
 ### Project Risks
 
