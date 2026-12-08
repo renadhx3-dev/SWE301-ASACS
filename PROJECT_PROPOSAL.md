@@ -34,7 +34,7 @@ reducing scheduling conflicts.
    ### Main Actors 
   **1. Student**
 
-The primary user who selects courses and sections, tracks academic deadlines, receives notifications, and synchronizes academic events with personal calendar applications.
+The primary user who selects courses and sections, tracks academic deadlines, and receives academic calendar updates through personal calendar applications.
 
 **2. Instructor (Faculty Member)**
 
@@ -175,8 +175,6 @@ Priority: Must
 | Nourah | Requirements and Design Coordinator | Defines and documents system requirements, contributes to system design, and tracks milestones and deadlines. |
 
 All team members will collaborate on major project activities, review each other's work, and contribute throughout the development process.
-
-### Project Milestones
 
 ### Project Milestones
 
