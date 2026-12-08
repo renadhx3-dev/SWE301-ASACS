@@ -1,1 +1,123 @@
+# System Models and Software Architecture
 
+## 1. Project and Team Information
+
+- **Project Title:** ASACS (Automatic Student Academic Calendar System)
+- **Course:** SWE301 - Software Process and Methodologies
+- **Assignment:** 3 - System Models and Software Architecture
+- **Group:** C
+- **Team Members:**
+  - Renad H Alotaibi
+  - Latefa Jazaa
+  - Nourah Almutairi
+- **GitHub Repository:** [SWE301-ASACS](https://github.com/renadhx3-dev/SWE301-ASACS)
+
+## 2. System Context Diagram
+
+<!-- Insert System Context Diagram here -->
+
+### Diagram Explanation
+
+- **Description:**
+- **Related Workflows and Requirements:**
+- **Assumptions:**
+
+## 3. Use Case Diagram
+
+<!-- Insert Use Case Diagram here -->
+
+### Diagram Explanation
+
+- **Description:**
+- **Related Workflows and Requirements:**
+- **Assumptions:**
+
+## 4. Sequence Diagrams
+
+### 4.1 Student Academic Calendar Subscription
+
+<!-- Insert Workflow 1 Sequence Diagram here -->
+
+#### Diagram Explanation
+
+- **Description:**
+- **Related Workflow and Requirements:**
+- **Assumptions:**
+
+### 4.2 Instructor Assessment Management
+
+<!-- Insert Workflow 2 Sequence Diagram here -->
+
+#### Diagram Explanation
+
+- **Description:**
+- **Related Workflow and Requirements:**
+- **Assumptions:**
+
+### 4.3 Academic Examination Scheduling
+
+<!-- Insert Workflow 3 Sequence Diagram here -->
+
+#### Diagram Explanation
+
+- **Description:**
+- **Related Workflow and Requirements:**
+- **Assumptions:**
+
+## 5. Class / Domain Model
+
+<!-- Insert Class or Domain Model here -->
+
+### Diagram Explanation
+
+- **Description:**
+- **Related Workflows and Requirements:**
+- **Assumptions:**
+
+## 6. Software Architecture
+
+### 6.1 Architecture Diagram
+
+<!-- Insert Architecture Diagram here -->
+
+#### Diagram Explanation
+
+- **Description:**
+- **Related Workflows and Requirements:**
+- **Assumptions:**
+
+### 6.2 Architecture Decision and Justification
+
+- **Selected Architectural Pattern:**
+
+<!-- Explain why the pattern fits ASACS, how the
+components map to the pattern, one benefit,
+and one limitation in no more than two
+short paragraphs. -->
+
+## 7. Workflow Coverage Table
+
+| Workflow | Related Use Case | Sequence Diagram | Main Architecture Component |
+|---|---|---|---|
+| W1: Student Academic Calendar Subscription | | Section 4.1 | |
+| W2: Instructor Assessment Management | | Section 4.2 | |
+| W3: Academic Examination Scheduling | | Section 4.3 | |
+
+## 8. Sources, AI Use, and Team Contributions
+
+### Sources
+
+- [Project Proposal](PROJECT_PROPOSAL.md)
+- [Sprint 1 Plan](SPRINT_1_PLAN.md)
+
+### Generative AI Use
+
+<!-- Document actual AI use and verification. -->
+
+### Team Contributions
+
+| Team Member | Contribution |
+|---|---|
+| Renad H Alotaibi | |
+| Latefa Jazaa | |
+| Nourah Almutairi | |
