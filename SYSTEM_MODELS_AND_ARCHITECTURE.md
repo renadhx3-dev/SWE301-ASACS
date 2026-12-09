@@ -87,9 +87,50 @@ sequenceDiagram
 
 #### Diagram Explanation
 
-- **Description:**
-- **Related Workflow and Requirements:**
-- **Assumptions:**
+- **Description:**  Shows how an instructor submits a course syllabus or assessment information, reviews the assessment dates identified by the system, makes corrections if necessary, and confirms the dates for publication. The system stores the confirmed assessment information in the database.
+- **Related Workflow and Requirements:** Workflow 2 – Instructor Assessment Management.
+- **Assumptions:** The instructor has access to the relevant course information. Assessment dates identified by the system require instructor review and confirmation before publication.
+  ```mermaid
+sequenceDiagram
+    actor Instructor
+    participant UI as Web Interface
+    participant AS as Assessment Service
+    participant DI as Date Identification Service
+    participant DB as Database
+
+    Instructor->>UI: Upload syllabus or enter assessment information
+    UI->>AS: Submit assessment information
+    AS->>DI: Identify assessment dates
+    DI->>DI: Extract assessment dates
+    DI-->>AS: Return identified dates
+    AS-->>UI: Display identified assessment dates
+    UI-->>Instructor: Show dates for review
+
+    alt Assessment dates identified
+        Instructor->>UI: Review assessment dates
+
+        alt Dates are correct
+            Instructor->>UI: Confirm assessment dates
+            UI->>AS: Confirm assessments
+            AS->>DB: Save confirmed assessments
+            DB-->>AS: Save successful
+            AS-->>UI: Confirm publication
+            UI-->>Instructor: Display confirmation
+
+        else Corrections are required
+            Instructor->>UI: Edit assessment dates
+            UI->>AS: Submit corrected dates
+            AS->>DB: Save corrected assessments
+            DB-->>AS: Save successful
+            AS-->>UI: Return updated assessments
+            UI-->>Instructor: Display updated dates
+        end
+
+    else No assessment dates identified
+        AS-->>UI: Return identification error
+        UI-->>Instructor: Display error message
+    end
+```
 
 ### 4.3 Academic Examination Scheduling
 
