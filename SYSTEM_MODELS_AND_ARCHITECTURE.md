@@ -44,6 +44,39 @@
 - **Related Workflow and Requirements:**
 - **Assumptions:**
 
+sequenceDiagram
+    actor Student
+    participant UI as Web Interface
+    participant CS as Calendar Subscription Service
+    participant FS as ICS Feed Service
+    participant DB as Database
+    participant CA as External Calendar App
+
+    Student->>UI: Select courses and sections
+    UI->>CS: Create calendar subscription
+    CS->>DB: Validate course selection
+    DB-->>CS: Return course information
+
+    alt Valid course selection
+        CS->>FS: Generate ICS subscription feed
+        FS->>DB: Retrieve published assessments
+        DB-->>FS: Return assessment dates
+        FS-->>CS: Return ICS subscription URL
+        CS-->>UI: Return subscription URL
+        UI-->>Student: Display subscription link
+
+        Student->>CA: Subscribe using ICS URL
+        CA->>FS: Request calendar feed
+        FS->>DB: Retrieve latest assessments
+        DB-->>FS: Return assessment dates
+        FS-->>CA: Return ICS calendar feed
+        CA-->>Student: Display academic calendar
+
+    else Invalid course selection
+        CS-->>UI: Return validation error
+        UI-->>Student: Display error message
+    end
+
 ### 4.2 Instructor Assessment Management
 
 <!-- Insert Workflow 2 Sequence Diagram here -->
