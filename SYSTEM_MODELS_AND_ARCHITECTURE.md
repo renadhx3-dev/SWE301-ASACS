@@ -135,11 +135,65 @@ sequenceDiagram
 
 <!-- Insert Workflow 3 Sequence Diagram here -->
 
+
 #### Diagram Explanation
 
-- **Description:**
-- **Related Workflow and Requirements:**
-- **Assumptions:**
+- **Description:** Shows how the academic department requests examination schedule recommendations, reviews the proposed dates and scheduling conflicts, makes adjustments when necessary, and approves the final examination schedule. The system generates recommendations using predefined scheduling rules based on course difficulty, shared student enrollment, available examination periods, and student academic workload.
+
+- **Related Workflow and Requirements:** Workflow 3 – Academic Examination Scheduling.
+
+- **Assumptions:** Course information and scheduling data are available in the system database. Scheduling recommendations are generated using predefined rules rather than AI or advanced optimization algorithms. The academic department is responsible for reviewing and approving the official examination schedule.
+
+```mermaid
+sequenceDiagram
+    actor Department as Academic Department
+    participant UI as Web Interface
+    participant SS as Scheduling Service
+    participant RE as Scheduling Rules Engine
+    participant DB as Database
+
+    Department->>UI: Request examination schedule recommendations
+    UI->>SS: Generate schedule recommendations
+    SS->>DB: Retrieve course and assessment information
+    DB-->>SS: Return scheduling data
+    SS->>RE: Evaluate scheduling rules
+    RE->>RE: Check difficulty, shared enrollment, exam periods and workload
+    RE->>RE: Detect scheduling conflicts
+    RE-->>SS: Return recommendations and conflicts
+    SS-->>UI: Display proposed examination dates
+    UI-->>Department: Show recommendations
+
+    Department->>UI: Review proposed schedule
+
+    alt Schedule is acceptable
+        Department->>UI: Approve examination schedule
+        UI->>SS: Approve schedule
+        SS->>DB: Save approved schedule
+        DB-->>SS: Save successful
+        SS-->>UI: Schedule approved
+        UI-->>Department: Display approval confirmation
+
+    else Adjustments are required
+        Department->>UI: Modify proposed examination dates
+        UI->>SS: Submit modified schedule
+        SS->>RE: Validate updated schedule
+
+        alt No scheduling conflicts
+            RE-->>SS: Schedule is valid
+            SS->>DB: Save updated schedule
+            DB-->>SS: Save successful
+            SS-->>UI: Return updated schedule
+            UI-->>Department: Display updated schedule
+
+        else Conflicts detected
+            RE-->>SS: Return conflict warnings
+            SS-->>UI: Display scheduling conflicts
+            UI-->>Department: Show conflict warnings
+        end
+    end
+
+
+```
 
 ## 5. Class / Domain Model
 
