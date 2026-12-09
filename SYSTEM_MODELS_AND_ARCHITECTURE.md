@@ -52,6 +52,16 @@ sequenceDiagram
     participant DB as Database
     participant CA as External Calendar App
 
+  
+```mermaid
+sequenceDiagram
+    actor Student
+    participant UI as Web Interface
+    participant CS as Calendar Subscription Service
+    participant FS as ICS Feed Service
+    participant DB as Database
+    participant CA as External Calendar App
+
     Student->>UI: Select courses and sections
     UI->>CS: Create calendar subscription
     CS->>DB: Validate course selection
@@ -76,6 +86,8 @@ sequenceDiagram
         CS-->>UI: Return validation error
         UI-->>Student: Display error message
     end
+```
+
 
 ### 4.2 Instructor Assessment Management
 
