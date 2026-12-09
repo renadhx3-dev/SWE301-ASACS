@@ -90,7 +90,7 @@ sequenceDiagram
 - **Description:**  Shows how an instructor submits a course syllabus or assessment information, reviews the assessment dates identified by the system, makes corrections if necessary, and confirms the dates for publication. The system stores the confirmed assessment information in the database.
 - **Related Workflow and Requirements:** Workflow 2 – Instructor Assessment Management.
 - **Assumptions:** The instructor has access to the relevant course information. Assessment dates identified by the system require instructor review and confirmation before publication.
-  ```mermaid
+```mermaid
 sequenceDiagram
     actor Instructor
     participant UI as Web Interface
@@ -130,7 +130,6 @@ sequenceDiagram
         AS-->>UI: Return identification error
         UI-->>Instructor: Display error message
     end
-```
 
 ### 4.3 Academic Examination Scheduling
 
