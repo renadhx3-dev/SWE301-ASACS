@@ -130,7 +130,7 @@ sequenceDiagram
         AS-->>UI: Return identification error
         UI-->>Instructor: Display error message
     end
-
+```
 ### 4.3 Academic Examination Scheduling
 
 <!-- Insert Workflow 3 Sequence Diagram here -->
