@@ -40,17 +40,9 @@
 
 #### Diagram Explanation
 
-- **Description:**
-- **Related Workflow and Requirements:**
-- **Assumptions:**
-
-sequenceDiagram
-    actor Student
-    participant UI as Web Interface
-    participant CS as Calendar Subscription Service
-    participant FS as ICS Feed Service
-    participant DB as Database
-    participant CA as External Calendar App
+- **Description:** Shows how a student selects courses and sections, generates a personalized ICS subscription link, and subscribes to the academic calendar using an external calendar application. The system retrieves published assessment dates through the ICS feed. If the course selection is invalid, the system displays an error message.
+- **Related Workflow and Requirements:**  Workflow 1 – Student Academic Calendar Subscription.
+- **Assumptions:** Course and section information is available in the system database. Published assessment dates are stored in the database. External calendar applications control their own feed refresh schedules.
 
   
 ```mermaid
