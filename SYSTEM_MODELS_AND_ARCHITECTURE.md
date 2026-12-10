@@ -366,7 +366,6 @@ classDiagram
 
 ### 6.1 Architecture Diagram
 
-
 ```mermaid
 flowchart TB
 
@@ -407,7 +406,7 @@ flowchart TB
                 DA["Data Access"]
                 DB[("ASACS Database")]
 
-                DA <--------> DB
+                DA <-->|Read / Write| DB
             end
         end
     end
@@ -449,12 +448,13 @@ flowchart TB
     style CLIENT fill:none,stroke:#2980B9,stroke-width:2px
     style SERVER fill:none,stroke:#64748B,stroke-width:2px
 
-    style PL fill:#A9CCE3,stroke:#2980B9,color:#154360
-    style AL fill:#A9DFBF,stroke:#27AE60,color:#145A32
-    style BL fill:#F7DC6F,stroke:#D4AC0D,color:#7D6608
-    style DL fill:#D2B4DE,stroke:#8E44AD,color:#512E5F
-```
+    style PL fill:#1E3A5F,stroke:#2980B9,color:#FFFFFF
+    style AL fill:#14532D,stroke:#27AE60,color:#FFFFFF
+    style BL fill:#713F12,stroke:#D4AC0D,color:#FFFFFF
+    style DL fill:#4C1D6F,stroke:#8E44AD,color:#FFFFFF
 
+    linkStyle default stroke:#CBD5E1,stroke-width:2px
+```
 
 #### Diagram Explanation
 
