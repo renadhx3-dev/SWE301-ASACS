@@ -276,10 +276,14 @@ classDiagram
 
 ### Diagram Explanation
 
-- **Description:**
-- **Related Workflows and Requirements:**
-- **Assumptions:**
+- **Description:** The domain model represents ten core entities of ASACS, including their attributes, relationships, and multiplicities. Students select course sections and create personalized ICS calendar subscriptions. Instructors manage assessments, while the academic department reviews scheduling recommendations and approves official examination dates.
 
+- **Related Workflows and Requirements:**
+  - Workflow 1: Student Academic Calendar Subscription (FR1, FR8, FR9).
+  - Workflow 2: Instructor Assessment Management (FR2, FR3, FR4).
+  - Workflow 3: Academic Examination Scheduling (FR5, FR6, FR7).
+
+- **Assumptions:** The system uses simulated academic data and student course selections. Course difficulty is represented by a rating from 1 to 5. An assessment may apply to multiple sections of the same course. Each student has at most one personalized ICS calendar feed containing published assessments from their selected sections. Official examination dates require academic department approval before publication.
 ## 6. Software Architecture
 
 ### 6.1 Architecture Diagram
