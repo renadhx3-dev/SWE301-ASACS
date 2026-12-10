@@ -197,7 +197,82 @@ sequenceDiagram
 
 ## 5. Class / Domain Model
 
-<!-- Insert Class or Domain Model here -->
+
+```mermaid
+classDiagram
+    direction TB
+
+    class Student {
+        String studentId
+        String name
+    }
+
+    class Instructor {
+        String instructorId
+        String name
+    }
+
+    class AcademicDepartment {
+        String departmentId
+        String name
+    }
+
+    class Course {
+        String courseId
+        String courseName
+        int difficultyRating
+    }
+
+    class Section {
+        String sectionId
+        String sectionNumber
+    }
+
+    class CourseSelection {
+        String selectionId
+        DateTime selectedAt
+    }
+
+    class Assessment {
+        String assessmentId
+        String title
+        String assessmentType
+        DateTime assessmentDate
+        String status
+    }
+
+    class CalendarFeed {
+        String feedId
+        String subscriptionURL
+        DateTime lastUpdated
+    }
+
+    class ExamPeriod {
+        String periodId
+        Date startDate
+        Date endDate
+    }
+
+    class SchedulingRecommendation {
+        String recommendationId
+        DateTime suggestedDate
+        Boolean conflictDetected
+        String status
+    }
+
+    Student "1" -- "0..*" CourseSelection : makes
+    CourseSelection "0..*" -- "1" Section : selects
+    Student "1" -- "0..1" CalendarFeed : owns
+    Course "1" -- "1..*" Section : contains
+    Instructor "1" -- "0..*" Section : teaches
+    Section "1..*" -- "0..*" Assessment : includes
+    AcademicDepartment "1" -- "0..*" ExamPeriod : manages
+    AcademicDepartment "1" -- "0..*" SchedulingRecommendation : reviews
+    Assessment "1" -- "0..*" SchedulingRecommendation : receives
+    ExamPeriod "1" -- "0..*" SchedulingRecommendation : constrains
+    CalendarFeed ..> Assessment : includes published dates
+```
+
 
 ### Diagram Explanation
 
