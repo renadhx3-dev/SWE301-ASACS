@@ -366,6 +366,7 @@ classDiagram
 
 ### 6.1 Architecture Diagram
 
+
 ```mermaid
 flowchart TB
 
@@ -405,7 +406,8 @@ flowchart TB
                 direction TB
                 DA["Data Access"]
                 DB[("ASACS Database")]
-                DA <--> DB
+
+                DA <--------> DB
             end
         end
     end
@@ -447,101 +449,11 @@ flowchart TB
     style CLIENT fill:none,stroke:#2980B9,stroke-width:2px
     style SERVER fill:none,stroke:#64748B,stroke-width:2px
 
-    style PL fill:#EBF5FB,stroke:#2980B9,color:#154360
-    style AL fill:#EAFAF1,stroke:#27AE60,color:#145A32
-    style BL fill:#FEF9E7,stroke:#D4AC0D,color:#7D6608
-    style DL fill:#F4ECF7,stroke:#8E44AD,color:#512E5F
+    style PL fill:#A9CCE3,stroke:#2980B9,color:#154360
+    style AL fill:#A9DFBF,stroke:#27AE60,color:#145A32
+    style BL fill:#F7DC6F,stroke:#D4AC0D,color:#7D6608
+    style DL fill:#D2B4DE,stroke:#8E44AD,color:#512E5F
 ```
-
-```mermaid
-flowchart TB
-
-    S@{ shape: person, label: "Student" }
-    I@{ shape: person, label: "Instructor" }
-    D@{ shape: person, label: "Academic Department" }
-
-    subgraph ASACS["ASACS System"]
-        direction TB
-
-        subgraph CLIENT["Client Side"]
-            direction TB
-
-            subgraph PL["1. Presentation Layer"]
-                UI["Web Interface"]
-            end
-        end
-
-        subgraph SERVER["Server Side"]
-            direction TB
-
-            subgraph AL["2. Application Layer"]
-                direction LR
-                CS["Calendar Subscription Service"]
-                FS["ICS Feed Service"]
-                AS["Assessment Service"]
-                SS["Scheduling Service"]
-            end
-
-            subgraph BL["3. Business Logic Layer"]
-                direction LR
-                DI["Date Identification Service"]
-                RE["Scheduling Rules Engine"]
-            end
-
-            subgraph DL["4. Data Layer"]
-                direction TB
-                DA["Data Access"]
-                DB[("ASACS Database")]
-                DA <----> DB
-            end
-        end
-    end
-
-    EC["External Calendar Applications<br/>Google Calendar / Apple Calendar"]
-
-    S --> UI
-    I --> UI
-    D --> UI
-
-    UI <-->|HTTPS| AL
-
-    CS --> FS
-    AS --> DI
-    SS --> RE
-
-    CS --> DA
-    FS --> DA
-    AS --> DA
-    SS --> DA
-
-    EC <-->|ICS over HTTPS| FS
-
-    classDef actor fill:none,stroke:#3B82F6,stroke-width:2px
-    classDef presentation fill:#D6EAF8,stroke:#2980B9,color:#154360
-    classDef application fill:#D5F5E3,stroke:#27AE60,color:#145A32
-    classDef business fill:#FCF3CF,stroke:#D4AC0D,color:#7D6608
-    classDef data fill:#E8DAEF,stroke:#8E44AD,color:#512E5F
-    classDef external fill:#FADBD8,stroke:#C0392B,color:#78281F
-
-    class S,I,D actor
-    class UI presentation
-    class CS,FS,AS,SS application
-    class DI,RE business
-    class DA,DB data
-    class EC external
-
-    style ASACS fill:none,stroke:#64748B,stroke-width:2px,stroke-dasharray:5 5
-    style CLIENT fill:none,stroke:#2980B9,stroke-width:2px
-    style SERVER fill:none,stroke:#64748B,stroke-width:2px
-
-    style PL fill:#EBF5FB,stroke:#2980B9,color:#154360
-    style AL fill:#EAFAF1,stroke:#27AE60,color:#145A32
-    style BL fill:#FEF9E7,stroke:#D4AC0D,color:#7D6608
-    style DL fill:#F4ECF7,stroke:#8E44AD,color:#512E5F
-
-    linkStyle default stroke:#64748B,stroke-width:1.8px
-```
-
 
 
 #### Diagram Explanation
