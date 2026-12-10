@@ -14,24 +14,84 @@
 
 ## 2. System Context Diagram
 
-<!-- Insert System Context Diagram here -->
+```mermaid
+flowchart LR
+    S["Student"]
+    I["Instructor"]
+    D["Academic Department"]
+    A["ASACS"]
+    C["External Calendar Applications<br/>Google Calendar / Apple Calendar"]
+
+    S -->|Course and section selection| A
+    A -->|Personalized calendar and ICS link| S
+
+    I -->|Syllabi and assessment information| A
+    A -->|Identified dates and scheduling recommendations| I
+
+    D -->|Exam periods and schedule approvals| A
+    A -->|Proposed examination schedules| D
+
+    C -->|ICS feed request| A
+    A -->|Updated academic calendar feed| C
+```
 
 ### Diagram Explanation
 
-- **Description:**
-- **Related Workflows and Requirements:**
+- **Description:** The system context diagram shows the boundary of ASACS and its interactions with students, instructors, the academic department, and external calendar applications. It illustrates the major information flows between the system and its external entities.
+- **Related Workflows and Requirements:** 
+Workflow 1: Student Academic Calendar Subscription.
+Workflow 2: Instructor Assessment Management.
+Workflow 3: Academic Examination Scheduling.
 - **Assumptions:**
-
+ASACS uses simulated academic data without direct integration with university databases. External calendar updates depend on the calendar provider's refresh interval.
 ## 3. Use Case Diagram
 
-<!-- Insert Use Case Diagram here -->
+```mermaid
+flowchart LR
+    S["Student"]
+    I["Instructor"]
+    D["Academic Department"]
+    C["External Calendar Applications"]
+
+    subgraph ASACS["ASACS"]
+        UC1([Select Courses and Sections])
+        UC2([View Personalized Academic Calendar])
+        UC3([Subscribe to Academic Calendar])
+
+        UC4([Manage Assessment Information])
+        UC5([Review Conflicts and Date Recommendations])
+        UC6([Publish Assessment Dates])
+
+        UC7([Manage Examination Periods])
+        UC8([Review and Approve Examination Schedule])
+
+        UC9([Retrieve ICS Calendar Feed])
+    end
+
+    S --- UC1
+    S --- UC2
+    S --- UC3
+
+    I --- UC4
+    I --- UC5
+    I --- UC6
+
+    UC7 --- D
+    UC8 --- D
+
+    UC9 --- C
+```
 
 ### Diagram Explanation
 
 - **Description:**
+The use-case diagram illustrates the main functionalities of ASACS and the associations between its actors and use cases. It includes nine use cases within the system boundary, covering the responsibilities of students, instructors, the academic department, and external calendar applications.
 - **Related Workflows and Requirements:**
+Workflow 1: Select Courses and Sections, View Personalized Academic Calendar, Subscribe to Academic Calendar, Retrieve ICS Calendar Feed.
+Workflow 2: Manage Assessment Information, Review Conflicts and Date Recommendations, Publish Assessment Dates.
+Workflow 3: Manage Examination Periods, Review and Approve Examination Schedule.
 - **Assumptions:**
-
+The system uses simulated academic data, rule-based scheduling recommendations, and ICS subscription links for external calendar integration.
 ## 4. Sequence Diagrams
 
 ### 4.1 Student Academic Calendar Subscription
