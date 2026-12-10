@@ -112,43 +112,63 @@ The system uses simulated academic data, rule-based scheduling recommendations, 
 
 ### 4.1 Student Academic Calendar Subscription
 
-<!-- Insert Workflow 1 Sequence Diagram here -->
-
-#### Diagram Explanation
-
-- **Description:** Shows how a student selects courses and sections, generates a personalized ICS subscription link, and subscribes to the academic calendar using an external calendar application. The system retrieves published assessment dates through the ICS feed. If the course selection is invalid, the system displays an error message.
-- **Related Workflow and Requirements:**  Workflow 1 – Student Academic Calendar Subscription.
-- **Assumptions:** Course and section information is available in the system database. Published assessment dates are stored in the database. External calendar applications control their own feed refresh schedules.
-
-  
 ```mermaid
 sequenceDiagram
     actor Student
     participant UI as Web Interface
     participant CS as Calendar Subscription Service
     participant FS as ICS Feed Service
-    participant DB as Database
-    participant CA as External Calendar App
+    participant DA as Data Access
+    participant DB as ASACS Database
+    participant CA as External Calendar Applications
 
-    Student->>UI: Select courses and sections
-    UI->>CS: Create calendar subscription
-    CS->>DB: Validate course selection
-    DB-->>CS: Return course information
+    Student->>UI: Select or update courses and sections
+    UI->>CS: Submit course selection
+    CS->>DA: Retrieve course and section information
+    DA->>DB: Retrieve course and section records
+    DB-->>DA: Return course information
+    DA-->>CS: Return course information
+    CS->>CS: Validate course selection
 
     alt Valid course selection
-        CS->>FS: Generate ICS subscription feed
-        FS->>DB: Retrieve published assessments
-        DB-->>FS: Return assessment dates
-        FS-->>CS: Return ICS subscription URL
-        CS-->>UI: Return subscription URL
-        UI-->>Student: Display subscription link
+        CS->>DA: Save student course selections
+        DA->>DB: Store course selections
+        DB-->>DA: Selections saved
+        DA-->>CS: Confirm saved selections
+
+        CS->>FS: Create or update personalized subscription
+        FS->>DA: Save or retrieve calendar subscription
+        DA->>DB: Store or retrieve subscription details
+        DB-->>DA: Return subscription details
+        DA-->>FS: Return subscription details
+
+        FS->>DA: Retrieve relevant published assessments
+        DA->>DB: Retrieve assessment dates
+        DB-->>DA: Return published assessments
+        DA-->>FS: Return assessment dates
+
+        FS-->>CS: Return calendar data and ICS URL
+        CS-->>UI: Return personalized calendar and link
+        UI-->>Student: Display calendar and subscription link
 
         Student->>CA: Subscribe using ICS URL
-        CA->>FS: Request calendar feed
-        FS->>DB: Retrieve latest assessments
-        DB-->>FS: Return assessment dates
-        FS-->>CA: Return ICS calendar feed
+        CA->>FS: Request ICS calendar feed
+        FS->>DA: Retrieve latest published assessments
+        DA->>DB: Retrieve assessments for selected sections
+        DB-->>DA: Return latest assessment dates
+        DA-->>FS: Return assessment dates
+        FS-->>CA: Return personalized ICS feed
         CA-->>Student: Display academic calendar
+
+        loop Periodic calendar refresh
+            CA->>FS: Request updated ICS feed
+            FS->>DA: Retrieve latest published assessments
+            DA->>DB: Retrieve updated assessment dates
+            DB-->>DA: Return latest assessment dates
+            DA-->>FS: Return updated assessments
+            FS-->>CA: Return current ICS feed
+            CA-->>Student: Display refreshed calendar
+        end
 
     else Invalid course selection
         CS-->>UI: Return validation error
@@ -156,69 +176,103 @@ sequenceDiagram
     end
 ```
 
+#### Diagram Explanation
+
+- **Description:** Shows how a student selects courses and sections, views a personalized academic calendar, generates a personalized ICS subscription link, and subscribes to the academic calendar using an external calendar application. The system saves the student's course selections and retrieves published assessment dates through the ICS feed. If the course selection is invalid, the system displays an error message.
+
+- **Related Workflow and Requirements:** Workflow 1: Student Academic Calendar Subscription (FR1, FR8, FR9).
+
+- **Assumptions:** The student is already logged in. Course and section information is available in the system database. Published assessment dates are stored in the database. External calendar applications control their own feed refresh schedules.
 
 ### 4.2 Instructor Assessment Management
 
-<!-- Insert Workflow 2 Sequence Diagram here -->
-
-#### Diagram Explanation
-
-- **Description:**  Shows how an instructor submits a course syllabus or assessment information, reviews the assessment dates identified by the system, makes corrections if necessary, and confirms the dates for publication. The system stores the confirmed assessment information in the database.
-- **Related Workflow and Requirements:** Workflow 2 – Instructor Assessment Management.
-- **Assumptions:** The instructor has access to the relevant course information. Assessment dates identified by the system require instructor review and confirmation before publication.
 ```mermaid
 sequenceDiagram
     actor Instructor
     participant UI as Web Interface
     participant AS as Assessment Service
     participant DI as Date Identification Service
-    participant DB as Database
+    participant SS as Scheduling Service
+    participant RE as Scheduling Rules Engine
+    participant DA as Data Access
+    participant DB as ASACS Database
 
     Instructor->>UI: Upload syllabus or enter assessment information
     UI->>AS: Submit assessment information
     AS->>DI: Identify assessment dates
     DI->>DI: Extract assessment dates
-    DI-->>AS: Return identified dates
-    AS-->>UI: Display identified assessment dates
-    UI-->>Instructor: Show dates for review
+    DI-->>AS: Return identification result
 
     alt Assessment dates identified
-        Instructor->>UI: Review assessment dates
-
-        alt Dates are correct
-            Instructor->>UI: Confirm assessment dates
-            UI->>AS: Confirm assessments
-            AS->>DB: Save confirmed assessments
-            DB-->>AS: Save successful
-            AS-->>UI: Confirm publication
-            UI-->>Instructor: Display confirmation
-
-        else Corrections are required
-            Instructor->>UI: Edit assessment dates
-            UI->>AS: Submit corrected dates
-            AS->>DB: Save corrected assessments
-            DB-->>AS: Save successful
-            AS-->>UI: Return updated assessments
-            UI-->>Instructor: Display updated dates
-        end
+        AS-->>UI: Return identified assessment dates
+        UI-->>Instructor: Display dates for review
 
     else No assessment dates identified
         AS-->>UI: Return identification error
-        UI-->>Instructor: Display error message
+        UI-->>Instructor: Request manual assessment entry
+        Instructor->>UI: Enter assessment dates manually
+        UI->>AS: Submit assessment dates
+        AS-->>UI: Return entered dates
+        UI-->>Instructor: Display dates for review
+    end
+
+    loop While corrections are required
+        Instructor->>UI: Edit assessment dates
+        UI->>AS: Submit corrected assessment dates
+        AS-->>UI: Return corrected dates
+        UI-->>Instructor: Display dates for review
+    end
+
+    opt Review conflicts and date recommendations
+        Instructor->>UI: Request scheduling recommendations
+        UI->>SS: Evaluate proposed assessment dates
+        SS->>DA: Retrieve relevant scheduling data
+        DA->>DB: Retrieve assessment and course information
+        DB-->>DA: Return scheduling data
+        DA-->>SS: Return scheduling information
+        SS->>RE: Evaluate scheduling rules
+        RE->>RE: Detect conflicts and recommend suitable dates
+        RE-->>SS: Return conflicts and recommendations
+        SS-->>UI: Return scheduling results
+        UI-->>Instructor: Display conflicts and recommendations
+
+        opt Instructor selects a recommended date
+            Instructor->>UI: Update proposed assessment date
+            UI->>AS: Submit updated assessment date
+            AS-->>UI: Return updated assessment
+            UI-->>Instructor: Display final dates for review
+        end
+    end
+
+    alt Instructor confirms assessment dates
+        Instructor->>UI: Confirm assessment dates
+        UI->>AS: Publish confirmed assessments
+        AS->>DA: Save published assessment dates
+        DA->>DB: Store confirmed assessments
+        DB-->>DA: Save successful
+        DA-->>AS: Confirm publication
+        Note over AS,DB: Published dates become available to personalized ICS feeds
+        AS-->>UI: Return publication confirmation
+        UI-->>Instructor: Display publication success
+
+    else Instructor does not confirm
+        Instructor->>UI: Cancel publication
+        UI->>AS: Cancel publication request
+        AS-->>UI: Return cancellation status
+        UI-->>Instructor: Display publication cancelled
     end
 ```
-### 4.3 Academic Examination Scheduling
-
-<!-- Insert Workflow 3 Sequence Diagram here -->
-
 
 #### Diagram Explanation
 
-- **Description:** Shows how the academic department requests examination schedule recommendations, reviews the proposed dates and scheduling conflicts, makes adjustments when necessary, and approves the final examination schedule. The system generates recommendations using predefined scheduling rules based on course difficulty, shared student enrollment, available examination periods, and student academic workload.
+- **Description:** Shows how an instructor submits a course syllabus or assessment information, reviews the assessment dates identified by the system, makes corrections if necessary, and confirms the dates for publication. The instructor also reviews scheduling conflicts and date recommendations when needed. The system stores the confirmed assessment information in the database.
 
-- **Related Workflow and Requirements:** Workflow 3 – Academic Examination Scheduling.
+- **Related Workflow and Requirements:** Workflow 2: Instructor Assessment Management (FR2, FR3, FR4), supported by FR5, FR6, and FR9.
 
-- **Assumptions:** Course information and scheduling data are available in the system database. Scheduling recommendations are generated using predefined rules rather than AI or advanced optimization algorithms. The academic department is responsible for reviewing and approving the official examination schedule.
+- **Assumptions:** The instructor has access to the relevant course information. Assessment dates identified by the system require instructor review and confirmation before publication. Manual assessment entry is available if date identification fails. Official midterm and final examination dates require academic department approval.
+
+
+### 4.3 Academic Examination Scheduling
 
 ```mermaid
 sequenceDiagram
@@ -226,50 +280,98 @@ sequenceDiagram
     participant UI as Web Interface
     participant SS as Scheduling Service
     participant RE as Scheduling Rules Engine
-    participant DB as Database
+    participant DA as Data Access
+    participant DB as ASACS Database
 
-    Department->>UI: Request examination schedule recommendations
-    UI->>SS: Generate schedule recommendations
-    SS->>DB: Retrieve course and assessment information
-    DB-->>SS: Return scheduling data
-    SS->>RE: Evaluate scheduling rules
-    RE->>RE: Check difficulty, shared enrollment, exam periods and workload
-    RE->>RE: Detect scheduling conflicts
-    RE-->>SS: Return recommendations and conflicts
-    SS-->>UI: Display proposed examination dates
-    UI-->>Department: Show recommendations
+    opt Manage examination periods
+        Department->>UI: Define or update examination periods
+        UI->>SS: Submit examination periods
+        SS->>SS: Validate examination periods
 
-    Department->>UI: Review proposed schedule
+        alt Valid examination periods
+            SS->>DA: Save examination periods
+            DA->>DB: Store examination periods
+            DB-->>DA: Save successful
+            DA-->>SS: Confirm saved periods
+            SS-->>UI: Return confirmation
+            UI-->>Department: Display updated examination periods
 
-    alt Schedule is acceptable
-        Department->>UI: Approve examination schedule
-        UI->>SS: Approve schedule
-        SS->>DB: Save approved schedule
-        DB-->>SS: Save successful
-        SS-->>UI: Schedule approved
-        UI-->>Department: Display approval confirmation
-
-    else Adjustments are required
-        Department->>UI: Modify proposed examination dates
-        UI->>SS: Submit modified schedule
-        SS->>RE: Validate updated schedule
-
-        alt No scheduling conflicts
-            RE-->>SS: Schedule is valid
-            SS->>DB: Save updated schedule
-            DB-->>SS: Save successful
-            SS-->>UI: Return updated schedule
-            UI-->>Department: Display updated schedule
-
-        else Conflicts detected
-            RE-->>SS: Return conflict warnings
-            SS-->>UI: Display scheduling conflicts
-            UI-->>Department: Show conflict warnings
+        else Invalid examination periods
+            SS-->>UI: Return validation error
+            UI-->>Department: Display error message
         end
     end
 
+    Department->>UI: Request examination schedule recommendations
+    UI->>SS: Generate schedule recommendations
+    SS->>DA: Retrieve scheduling data
+    DA->>DB: Retrieve courses, assessments and examination periods
+    DB-->>DA: Return scheduling data
+    DA-->>SS: Return scheduling information
 
+    SS->>RE: Evaluate scheduling rules
+    RE->>RE: Check course difficulty and shared enrollment
+    RE->>RE: Check examination periods and student workload
+    RE->>RE: Detect scheduling conflicts
+    RE-->>SS: Return recommendations and conflicts
+    SS-->>UI: Return proposed examination schedule
+    UI-->>Department: Display recommendations and conflicts
+
+    loop While adjustments are required
+        Department->>UI: Modify proposed examination dates
+        UI->>SS: Submit modified schedule
+        SS->>RE: Validate modified schedule
+        RE->>RE: Check examination periods and scheduling conflicts
+
+        alt Schedule satisfies scheduling rules
+            RE-->>SS: Return valid schedule
+            SS-->>UI: Return updated proposed schedule
+            UI-->>Department: Display schedule for final review
+
+        else Scheduling conflicts detected
+            RE-->>SS: Return conflict warnings
+            SS-->>UI: Return scheduling conflicts
+            UI-->>Department: Display warnings for correction
+        end
+    end
+
+    Department->>UI: Review final proposed schedule
+
+    alt Department requests approval
+        Department->>UI: Approve examination schedule
+        UI->>SS: Submit schedule approval
+        SS->>RE: Validate final examination schedule
+        RE-->>SS: Return final validation result
+
+        alt Schedule satisfies scheduling rules
+            SS->>DA: Save approved examination schedule
+            DA->>DB: Store approved and published examination dates
+            DB-->>DA: Save successful
+            DA-->>SS: Confirm schedule publication
+            Note over SS,DB: Published examination dates become available to personalized ICS feeds
+            SS-->>UI: Return approval confirmation
+            UI-->>Department: Display approved examination schedule
+
+        else Unresolved scheduling conflicts
+            SS-->>UI: Return approval rejection
+            UI-->>Department: Display conflicts requiring correction
+        end
+
+    else Department does not approve
+        Department->>UI: Defer schedule approval
+        UI->>SS: Defer publication
+        SS-->>UI: Return pending approval status
+        UI-->>Department: Display schedule not approved
+    end
 ```
+
+#### Diagram Explanation
+
+- **Description:** Shows how the academic department manages examination periods, requests examination schedule recommendations, reviews the proposed dates and scheduling conflicts, makes adjustments when necessary, and approves the final examination schedule before publication. The system generates recommendations using predefined scheduling rules based on course difficulty, shared student enrollment, available examination periods, and student academic workload.
+
+- **Related Workflow and Requirements:** Workflow 3: Academic Examination Scheduling (FR5, FR6, FR7), supported by FR9.
+
+- **Assumptions:** Course information and scheduling data are available in the system database. Scheduling recommendations are generated using predefined rules rather than AI or advanced optimization algorithms. The academic department is responsible for reviewing and approving the official examination schedule. Schedules with unresolved scheduling conflicts remain unapproved.
 
 ## 5. Class / Domain Model
 
