@@ -480,9 +480,9 @@ The main benefit of this architecture is maintainability, since changes to the u
 
 | Workflow | Related Use Case | Sequence Diagram | Main Architecture Component |
 |---|---|---|---|
-| W1: Student Academic Calendar Subscription | | Section 4.1 | |
-| W2: Instructor Assessment Management | | Section 4.2 | |
-| W3: Academic Examination Scheduling | | Section 4.3 | |
+| W1: Student Academic Calendar Subscription | Subscribe to Academic Calendar | Section 4.1 | Calendar Subscription Service |
+| W2: Instructor Assessment Management | Manage Assessment Information | Section 4.2 | Assessment Service |
+| W3: Academic Examination Scheduling | Review and Approve Examination Schedule | Section 4.3 | Scheduling Service |
 
 ## 8. Sources, AI Use, and Team Contributions
 
