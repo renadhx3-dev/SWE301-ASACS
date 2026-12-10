@@ -287,64 +287,52 @@ classDiagram
 ## 6. Software Architecture
 
 ### 6.1 Architecture Diagram
-
 ```mermaid
 flowchart TB
-
     S[Student]
     I[Instructor]
     D[Academic Department]
-    EC[Google Calendar / Apple Calendar]
 
-    subgraph ASACS["ASACS System"]
-
-        subgraph Client["Client Side"]
-            UI[Web Interface]
-        end
-
-        subgraph Server["ASACS Server"]
-
-            subgraph Application["Application Layer"]
-                CS[Calendar Subscription Service - W1]
-                AS[Assessment Service - W2]
-                SS[Scheduling Service - W3]
-            end
-
-            subgraph Business["Business and Processing Layer"]
-                FS[ICS Feed Service]
-                DI[Date Identification Service]
-                RE[Scheduling Rules Engine]
-            end
-
-            DA[Data Access Layer]
-
-        end
-
-        DB[(ASACS Database)]
-
+    subgraph Client["Client Side"]
+        UI[Web Interface]
     end
+
+    subgraph Server["ASACS Application Server"]
+        direction TB
+
+        subgraph AL["Application Layer"]
+            CS["Calendar Subscription Service"]
+            AS["Assessment Service"]
+            SS["Scheduling Service"]
+        end
+
+        subgraph BL["Business Logic Layer"]
+            FS["ICS Feed Service"]
+            DI["Date Identification Service"]
+            RE["Scheduling Rules Engine"]
+        end
+
+        DL["Data Access Layer"]
+    end
+
+    DB[(ASACS Database)]
+    EC["External Calendar Applications"]
 
     S --> UI
     I --> UI
     D --> UI
 
-    UI <-->|HTTPS| CS
-    UI <-->|HTTPS| AS
-    UI <-->|HTTPS| SS
+    UI <-->|HTTPS| AL
 
     CS --> FS
     AS --> DI
     SS --> RE
 
-    CS --> DA
-    AS --> DA
-    SS --> DA
-    FS --> DA
+    AL --> DL
+    FS --> DL
+    DL <--> DB
 
-    DA <-->|Read and Write| DB
-
-    EC -->|Request ICS Feed| FS
-    FS -->|Return Latest Published Events| EC
+    EC <-->|ICS over HTTPS| FS
 ```
 
 #### Diagram Explanation
