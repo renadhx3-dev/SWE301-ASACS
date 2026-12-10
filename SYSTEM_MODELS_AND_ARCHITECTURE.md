@@ -48,12 +48,14 @@ ASACS uses simulated academic data without direct integration with university da
 
 ```mermaid
 flowchart LR
-    S["Student"]
-    I["Instructor"]
-    D["Academic Department"]
+    S@{ shape: person, label: "Student" }
+    I@{ shape: person, label: "Instructor" }
+    D@{ shape: person, label: "Academic Department" }
     C["External Calendar Applications"]
 
     subgraph ASACS["ASACS"]
+        direction TB
+
         UC1([Select Courses and Sections])
         UC2([View Personalized Academic Calendar])
         UC3([Subscribe to Academic Calendar])
@@ -78,8 +80,22 @@ flowchart LR
 
     UC7 --- D
     UC8 --- D
-
     UC9 --- C
+
+    classDef student fill:#DBEAFE,stroke:#2563EB,color:#172554
+    classDef instructor fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef department fill:#F3E8FF,stroke:#9333EA,color:#581C87
+    classDef external fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef actor fill:#FFFFFF,stroke:#334155,color:#1E293B
+
+    class UC1,UC2,UC3 student
+    class UC4,UC5,UC6 instructor
+    class UC7,UC8 department
+    class UC9,C external
+    class S,I,D actor
+
+    style ASACS fill:#F8FAFC,stroke:#64748B,stroke-width:2px,color:#1E293B
+    linkStyle default stroke:#475569,stroke-width:1.5px
 ```
 
 ### Diagram Explanation
