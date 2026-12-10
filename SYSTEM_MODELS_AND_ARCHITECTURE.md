@@ -284,71 +284,100 @@ classDiagram
   - Workflow 3: Academic Examination Scheduling (FR5, FR6, FR7).
 
 - **Assumptions:** The system uses simulated academic data and student course selections. Course difficulty is represented by a rating from 1 to 5. An assessment may apply to multiple sections of the same course. Each student has at most one personalized ICS calendar feed containing published assessments from their selected sections. Official examination dates require academic department approval before publication.
+
+
 ## 6. Software Architecture
 
 ### 6.1 Architecture Diagram
+
 ```mermaid
 flowchart TB
-    S[Student]
-    I[Instructor]
-    D[Academic Department]
+    Student["Student"]
+    Instructor["Instructor"]
+    Department["Academic Department"]
 
-    subgraph Client["Client Side"]
-        UI[Web Interface]
-    end
-
-    subgraph Server["ASACS Application Server"]
+    subgraph ASACS["ASACS System"]
         direction TB
 
-        subgraph AL["Application Layer"]
+        subgraph Presentation["Presentation Layer"]
+            UI["Web Interface"]
+        end
+
+        subgraph Application["Application Layer"]
             CS["Calendar Subscription Service"]
+            FS["ICS Feed Service"]
             AS["Assessment Service"]
             SS["Scheduling Service"]
         end
 
-        subgraph BL["Business Logic Layer"]
-            FS["ICS Feed Service"]
+        subgraph Business["Business Logic Layer"]
             DI["Date Identification Service"]
             RE["Scheduling Rules Engine"]
         end
 
-        DL["Data Access Layer"]
+        subgraph Data["Data Layer"]
+            DA["Data Access"]
+            DB[("ASACS Database")]
+        end
     end
 
-    DB[(ASACS Database)]
-    EC["External Calendar Applications"]
+    Calendar["External Calendar Applications"]
 
-    S --> UI
-    I --> UI
-    D --> UI
+    Student --> UI
+    Instructor --> UI
+    Department --> UI
 
-    UI <-->|HTTPS| AL
+    UI --> CS
+    UI --> AS
+    UI --> SS
 
     CS --> FS
     AS --> DI
     SS --> RE
 
-    AL --> DL
-    FS --> DL
-    DL <--> DB
+    CS --> DA
+    FS --> DA
+    AS --> DA
+    SS --> DA
+    DA <--> DB
 
-    EC <-->|ICS over HTTPS| FS
+    Calendar -->|"Request ICS feed over HTTPS"| FS
+    FS -->|"Return published calendar events"| Calendar
+
+    classDef actor fill:#E3F2FD,stroke:#1976D2,color:#0D47A1
+    classDef presentation fill:#D6EAF8,stroke:#2980B9,color:#154360
+    classDef application fill:#D5F5E3,stroke:#27AE60,color:#145A32
+    classDef business fill:#FCF3CF,stroke:#D4AC0D,color:#7D6608
+    classDef data fill:#E8DAEF,stroke:#8E44AD,color:#512E5F
+    classDef external fill:#FADBD8,stroke:#C0392B,color:#78281F
+
+    class Student,Instructor,Department actor
+    class UI presentation
+    class CS,FS,AS,SS application
+    class DI,RE business
+    class DA,DB data
+    class Calendar external
 ```
 
 #### Diagram Explanation
 
-- **Description:**
+- **Description:** The diagram illustrates the layered architecture of ASACS. The Presentation Layer provides the web interface for students, instructors, and academic departments. The Application Layer coordinates calendar subscriptions, assessment management, examination scheduling, and ICS feed generation. The Business Logic Layer handles assessment date identification and rule-based scheduling decisions. The Data Layer manages access to the ASACS database. External calendar applications retrieve published assessment dates through the ICS subscription feed.
+
 - **Related Workflows and Requirements:**
-- **Assumptions:**
+  - **Workflow 1: Student Academic Calendar Subscription (FR1, FR8, FR9).** The Calendar Subscription Service manages course and section selections, while the ICS Feed Service provides personalized calendar feeds and reflects published assessment updates.
+  - **Workflow 2: Instructor Assessment Management (FR2, FR3, FR4).** The Assessment Service coordinates assessment information entry, review, correction, and publication. The Date Identification Service identifies assessment dates from the provided information.
+  - **Workflow 3: Academic Examination Scheduling (FR5, FR6, FR7).** The Scheduling Service coordinates examination planning and approval, while the Scheduling Rules Engine detects conflicts and generates recommendations using predefined academic scheduling rules.
+
+- **Assumptions:** ASACS operates as a web-based application using simulated academic data. Application services and business logic are hosted within one application server. The database stores course selections, assessments, examination schedules, and related information. Scheduling recommendations are rule-based, without AI or advanced optimization algorithms. External calendar applications retrieve the latest published assessment information according to their own ICS refresh schedules. No live university database integration is required.
 
 ### 6.2 Architecture Decision and Justification
 
-- **Selected Architectural Pattern:**
+- **Selected Architectural Pattern:** Layered Architecture
 
-<!-- Explain why the pattern fits ASACS, how the
-components map to the pattern, one benefit,
-and one limitation in no more than two
-short paragraphs. -->
+ASACS adopts Layered Architecture as its primary architectural pattern, supported by client-server communication. This pattern fits the system because it separates user interaction, application services, business rules, and data management into clearly defined responsibilities. The Presentation Layer contains the Web Interface, the Application Layer manages the three main workflows and ICS feed delivery, the Business Logic Layer handles assessment date identification and scheduling rules, and the Data Layer manages persistent academic information.
+
+The main benefit of this architecture is maintainability, since changes to the user interface or scheduling rules can be handled with limited impact on other layers. It also supports the project's incremental development approach. One limitation is the additional communication between layers, which may increase complexity and processing overhead. The team will manage this limitation by keeping the architecture small, using clear component responsibilities, and avoiding unnecessary dependencies.
+
 
 ## 7. Workflow Coverage Table
 
