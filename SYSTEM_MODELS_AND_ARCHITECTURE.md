@@ -290,11 +290,12 @@ classDiagram
 
 ### 6.1 Architecture Diagram
 
+
 ```mermaid
 flowchart TB
-    Student["Student"]
-    Instructor["Instructor"]
-    Department["Academic Department"]
+    Student@{ shape: person, label: "Student" }
+    Instructor@{ shape: person, label: "Instructor" }
+    Department@{ shape: person, label: "Academic Department" }
 
     subgraph ASACS["ASACS System"]
         direction TB
@@ -339,12 +340,13 @@ flowchart TB
     FS --> DA
     AS --> DA
     SS --> DA
+
     DA <--> DB
 
     Calendar -->|"Request ICS feed over HTTPS"| FS
     FS -->|"Return published calendar events"| Calendar
 
-    classDef actor fill:#E3F2FD,stroke:#1976D2,color:#0D47A1
+    classDef actor fill:transparent,stroke:#3B82F6,stroke-width:2px
     classDef presentation fill:#D6EAF8,stroke:#2980B9,color:#154360
     classDef application fill:#D5F5E3,stroke:#27AE60,color:#145A32
     classDef business fill:#FCF3CF,stroke:#D4AC0D,color:#7D6608
@@ -358,6 +360,7 @@ flowchart TB
     class DA,DB data
     class Calendar external
 ```
+
 
 #### Diagram Explanation
 
