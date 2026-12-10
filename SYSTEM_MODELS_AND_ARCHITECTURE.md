@@ -592,15 +592,25 @@ The main benefit of this architecture is maintainability, since changes to the u
 
 - [Project Proposal](PROJECT_PROPOSAL.md)
 - [Sprint 1 Plan](SPRINT_1_PLAN.md)
+- SWE301 Assignment 3: System Models and Software Architecture, v1.1.
+- Chapter 6: Architectural Design.
+- SWE301 Day 14 Handout: Architectural Design Concepts and Views.
+- SWE301 Day 15 Handout: Architectural Patterns and Pattern Selection.
+- SWE301 Day 16 Handout: Object-Oriented Design.
+- [Mermaid Documentation](https://mermaid.js.org/)
 
 ### Generative AI Use
 
-<!-- Document actual AI use and verification. -->
+ChatGPT was used to help interpret the assignment instructions, generate and refine Mermaid diagram code, review system models, and evaluate architectural decisions.
+
+The team reviewed, verified, and refined the AI-generated suggestions to ensure consistency with the project requirements, course materials, and existing system models.
 
 ### Team Contributions
 
 | Team Member | Contribution |
 |---|---|
-| Renad H Alotaibi | |
-| Latefa Jazaa | |
-| Nourah Almutairi | |
+| Renad H Alotaibi | Section 5: Class / Domain Model and Section 6: Software Architecture. |
+| Latefa Jazaa | Section 2: System Context Diagram, Section 3: Use Case Diagram, and Section 7: Workflow Coverage Table. |
+| Nourah Almutairi | Section 4: Sequence Diagrams, including all three project workflows. |
+
+All team members participated in reviewing and refining the final system models to ensure accuracy and consistency between the project requirements, diagrams, and software architecture.
