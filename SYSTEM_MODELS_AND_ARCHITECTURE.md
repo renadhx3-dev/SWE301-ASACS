@@ -288,7 +288,64 @@ classDiagram
 
 ### 6.1 Architecture Diagram
 
-<!-- Insert Architecture Diagram here -->
+```mermaid
+flowchart TB
+
+    S[Student]
+    I[Instructor]
+    D[Academic Department]
+    EC[Google Calendar / Apple Calendar]
+
+    subgraph ASACS["ASACS System"]
+
+        subgraph Client["Client Side"]
+            UI[Web Interface]
+        end
+
+        subgraph Server["ASACS Server"]
+
+            subgraph Application["Application Layer"]
+                CS[Calendar Subscription Service - W1]
+                AS[Assessment Service - W2]
+                SS[Scheduling Service - W3]
+            end
+
+            subgraph Business["Business and Processing Layer"]
+                FS[ICS Feed Service]
+                DI[Date Identification Service]
+                RE[Scheduling Rules Engine]
+            end
+
+            DA[Data Access Layer]
+
+        end
+
+        DB[(ASACS Database)]
+
+    end
+
+    S --> UI
+    I --> UI
+    D --> UI
+
+    UI <-->|HTTPS| CS
+    UI <-->|HTTPS| AS
+    UI <-->|HTTPS| SS
+
+    CS --> FS
+    AS --> DI
+    SS --> RE
+
+    CS --> DA
+    AS --> DA
+    SS --> DA
+    FS --> DA
+
+    DA <-->|Read and Write| DB
+
+    EC -->|Request ICS Feed| FS
+    FS -->|Return Latest Published Events| EC
+```
 
 #### Diagram Explanation
 
