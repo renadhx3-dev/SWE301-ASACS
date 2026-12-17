@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASACS | Course Selection</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0e1c43;
+            --teal: #60c2ac;
+            --yellow: #fbb216;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'IBM Plex Sans', Arial, sans-serif;
+            background: var(--white);
+            color: var(--navy);
+        }
+
+        header {
+            padding: 24px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 34px;
+            letter-spacing: 2px;
+        }
+
+        .brand p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .portal {
+            background: var(--navy);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+        }
+
+        .brand-line {
+            display: flex;
+            height: 7px;
+        }
+
+        .brand-line span:nth-child(1) {
+            background: var(--navy);
+            flex: 6;
+        }
+
+        .brand-line span:nth-child(2) {
+            background: var(--teal);
+            flex: 2;
+        }
+
+        .brand-line span:nth-child(3) {
+            background: var(--yellow);
+            flex: 2;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            min-height: 70vh;
+        }
+
+        .subtitle {
+            color: #586174;
+            margin-bottom: 28px;
+        }
+
+        .student {
+            background: var(--navy);
+            color: white;
+            padding: 22px;
+            border-radius: 8px;
+            border-left: 7px solid var(--yellow);
+            margin-bottom: 28px;
+        }
+
+        .student h3, .student p {
+            margin: 5px 0;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 24px;
+        }
+
+        .card {
+            border: 1px solid #dce1e8;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(14, 28, 67, 0.06);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin: 18px 0 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd2dc;
+            border-radius: 6px;
+            font: inherit;
+            color: var(--navy);
+            background: white;
+        }
+
+        button {
+            font: inherit;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .add-btn {
+            background: var(--teal);
+            color: var(--navy);
+            width: 100%;
+            margin-top: 24px;
+        }
+
+        .save-btn {
+            background: var(--navy);
+            color: white;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .edit-btn {
+            background: var(--yellow);
+            color: var(--navy);
+            padding: 8px 12px;
+        }
+
+        .remove-btn {
+            background: white;
+            color: var(--navy);
+            border: 1px solid var(--navy);
+            padding: 8px 12px;
+        }
+
+        .course-item {
+            border: 1px solid #dce1e8;
+            border-left: 5px solid var(--teal);
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        .course-item h3 {
+            margin: 0 0 6px;
+            font-size: 17px;
+        }
+
+        .course-item p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        #message {
+            margin-top: 18px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        footer {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        .calendar-card { margin-top: 24px; }
+        .calendar-card input { width: 100%; padding: 12px; border: 1px solid #cbd2dc; border-radius: 6px; font: inherit; }
+        .calendar-card .actions { flex-wrap: wrap; }
+        button:disabled { opacity: .5; cursor: not-allowed; }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <h1>ASACS</h1>
+            <p>Automatic Student Academic Calendar System</p>
+            <p>Abdullah Al Salem University</p>
+        </div>
+
+        <div class="portal">Student Portal</div>
+    </header>
+
+    <div class="brand-line">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <main>
+
+        <h1>Course & Section Selection</h1>
+
+        <p class="subtitle">
+            Select and manage your courses to personalize
+            your academic calendar.
+        </p>
+
+        <div class="student">
+            <h3>Welcome, Sara Ahmed</h3>
+            <p>Student ID: ST001</p>
+        </div>
+
+        <div class="layout">
+
+            <section class="card">
+
+                <h2>Select a Course</h2>
+
+                <label for="course">Course</label>
+
+                <select id="course" onchange="updateSections()">
+                    <option value="">Choose a course</option>
+                    <option value="CS301">
+                        CS301 - Software Engineering
+                    </option>
+                    <option value="CS302">
+                        CS302 - Database Systems
+                    </option>
+                </select>
+
+                <label for="section">Section</label>
+
+                <select id="section">
+                    <option value="">Choose a section</option>
+                </select>
+
+                <button class="add-btn" onclick="addCourse()">
+                    Add / Update Course
+                </button>
+
+                <p id="message" role="status"></p>
+
+            </section>
+
+            <section class="card">
+
+                <h2>My Selected Courses</h2>
+
+                <div id="selectedCourses"></div>
+
+                <button class="save-btn" onclick="saveSelections()">
+                    Save Selections
+                </button>
+
+            </section>
+
+        </div>
+
+        <section class="card calendar-card">
+            <h2>My Academic Calendar</h2>
+            <p class="subtitle">Published assessments for your saved courses.</p>
+            <div id="assessments" aria-live="polite">Loading calendar...</div>
+            <h2>Calendar Subscription</h2>
+            <label for="subscriptionURL">Personalized ICS link</label>
+            <input id="subscriptionURL" readonly placeholder="Loading subscription...">
+            <div class="actions">
+                <button class="edit-btn" id="copyLink" disabled>Copy Subscription Link</button>
+                <button class="remove-btn" id="downloadICS" disabled>Download ICS</button>
+            </div>
+            <p id="calendarMessage" role="status"></p>
+            <p class="subtitle">Local prototype: external calendar services cannot access a localhost subscription URL.</p>
+        </section>
+    </main>
+
+    <footer>
+        ASACS | SWE301 - Sprint 1 Prototype
+        <br>
+        Abdullah Al Salem University
+    </footer>
+
+    <script>
+
+        // Sample data from the ASACS database.
+
+        const courses = {
+            CS301: {
+                name: "Software Engineering",
+                sections: [
+                    {
+                        id: "SEC001",
+                        number: "01",
+                        instructor: "Dr. Ahmad"
+                    },
+                    {
+                        id: "SEC002",
+                        number: "02",
+                        instructor: "Dr. Ahmad"
+                    }
+                ]
+            },
+
+            CS302: {
+                name: "Database Systems",
+                sections: [
+                    {
+                        id: "SEC003",
+                        number: "01",
+                        instructor: "Dr. Fatima"
+                    }
+                ]
+            }
+        };
+
+        let selections = [];
+        let ready = false;
+        const saveButton = document.querySelector('.save-btn');
+        const addButton = document.querySelector('.add-btn');
+        saveButton.disabled = true;
+        addButton.disabled = true;
+
+        async function api(path, options) {
+            const response = await fetch(path, options);
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Request failed');
+            return data;
+        }
+
+        async function loadSelections() {
+            const data = await api('/api/selections');
+            selections = data.sections.map(sectionId => {
+                const courseId = Object.keys(courses).find(id =>
+                    courses[id].sections.some(s => s.id === sectionId));
+                if (!courseId) throw new Error('Unknown section: ' + sectionId);
+                return {courseId, sectionId};
+            });
+            ready = true;
+            saveButton.disabled = false;
+            addButton.disabled = false;
+            displaySelections();
+        }
+
+        function updateSections() {
+
+            const courseId =
+                document.getElementById("course").value;
+
+            const sectionSelect =
+                document.getElementById("section");
+
+            sectionSelect.innerHTML =
+                '<option value="">Choose a section</option>';
+
+            if (!courseId) {
+                return;
+            }
+
+            courses[courseId].sections.forEach(section => {
+
+                const option = document.createElement("option");
+
+                option.value = section.id;
+
+                option.textContent =
+                    "Section " + section.number +
+                    " - " + section.instructor;
+
+                sectionSelect.appendChild(option);
+
+            });
+        }
+
+        function addCourse() {
+
+            const courseId =
+                document.getElementById("course").value;
+
+            const sectionId =
+                document.getElementById("section").value;
+
+            if (!courseId || !sectionId) {
+
+                showMessage(
+                    "Please select a course and a section."
+                );
+
+                return;
+            }
+
+            const existing = selections.find(
+                item => item.courseId === courseId
+            );
+
+            if (existing) {
+
+                existing.sectionId = sectionId;
+
+                showMessage(
+                    "Course section updated. Save to apply changes."
+                );
+
+            } else {
+
+                selections.push({
+                    courseId: courseId,
+                    sectionId: sectionId
+                });
+
+                showMessage(
+                    "Course added. Save to apply changes."
+                );
+            }
+
+            displaySelections();
+        }
+
+        function displaySelections() {
+
+            const container =
+                document.getElementById("selectedCourses");
+
+            container.innerHTML = "";
+
+            if (selections.length === 0) {
+
+                container.textContent =
+                    "No courses selected.";
+
+                return;
+            }
+
+            selections.forEach(item => {
+
+                const course = courses[item.courseId];
+
+                const section = course.sections.find(
+                    s => s.id === item.sectionId
+                );
+
+                container.innerHTML += `
+                    <div class="course-item">
+
+                        <h3>${course.name}</h3>
+
+                        <p>Course ID: ${item.courseId}</p>
+
+                        <p>Section: ${section.number}</p>
+
+                        <p>Instructor: ${section.instructor}</p>
+
+                        <div class="actions">
+
+                            <button class="edit-btn"
+                                onclick="editCourse('${item.courseId}')">
+                                Edit
+                            </button>
+
+                            <button class="remove-btn"
+                                onclick="removeCourse('${item.courseId}')">
+                                Remove
+                            </button>
+
+                        </div>
+
+                    </div>
+                `;
+            });
+        }
+
+        function editCourse(courseId) {
+
+            const selected = selections.find(
+                item => item.courseId === courseId
+            );
+
+            document.getElementById("course").value =
+                courseId;
+
+            updateSections();
+
+            document.getElementById("section").value =
+                selected.sectionId;
+
+            showMessage(
+                "Choose a section, then click Add / Update Course."
+            );
+        }
+
+        function removeCourse(courseId) {
+
+            selections = selections.filter(
+                item => item.courseId !== courseId
+            );
+
+            displaySelections();
+
+            showMessage("Course removed. Save to apply changes.");
+        }
+
+        async function saveSelections() {
+            if (!ready) return;
+            saveButton.disabled = true;
+            try {
+                await api('/api/selections', {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({sections: selections.map(s => s.sectionId)})
+                });
+                showMessage('Your selections have been saved to the database.');
+                await loadCalendar();
+            } catch (error) {
+                showMessage('Unable to save selections: ' + error.message);
+            } finally {
+                saveButton.disabled = false;
+            }
+        }
+
+        async function loadCalendar() {
+            const container = document.getElementById('assessments');
+            try {
+                const data = await api('/api/calendar');
+                container.replaceChildren();
+                if (!data.assessments.length) container.textContent = 'No published assessments.';
+                for (const assessment of data.assessments) {
+                    const item = document.createElement('div');
+                    item.className = 'course-item';
+                    const title = document.createElement('h3');
+                    title.textContent = assessment.title;
+                    const detail = document.createElement('p');
+                    detail.textContent = assessment.assessmentType + ' | ' + assessment.assessmentDate.replace('T', ' ') + ' (Kuwait time)';
+                    item.append(title, detail);
+                    container.appendChild(item);
+                }
+            } catch (error) {
+                container.textContent = 'Unable to load calendar: ' + error.message;
+            }
+        }
+
+        async function loadSubscription() {
+            const message = document.getElementById('calendarMessage');
+            try {
+                const data = await api('/api/subscription');
+                const url = data.subscriptionURL;
+                if (!url) throw new Error('Missing subscription URL');
+                document.getElementById('subscriptionURL').value = url;
+                const copy = document.getElementById('copyLink');
+                const download = document.getElementById('downloadICS');
+                copy.disabled = download.disabled = false;
+                copy.onclick = async () => {
+                    try {
+                        await navigator.clipboard.writeText(url);
+                        message.textContent = 'Subscription link copied.';
+                    } catch (error) {
+                        document.getElementById('subscriptionURL').select();
+                        message.textContent = 'Press Ctrl+C to copy the selected link.';
+                    }
+                };
+                download.onclick = () => { window.location.href = url; };
+            } catch (error) {
+                message.textContent = 'Unable to load subscription: ' + error.message;
+            }
+        }
+
+        function showMessage(message) {
+
+            document.getElementById("message").textContent =
+                message;
+        }
+
+        loadSelections().catch(error => showMessage('Unable to load selections: ' + error.message));
+        loadCalendar();
+        loadSubscription();
+
+    </script>
+
+</body>
+</html>
